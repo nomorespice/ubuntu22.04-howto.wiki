@@ -1,7 +1,7 @@
 Ubuntu 22.04 Server provides core operating system functions and capabilities for application infrastructure. This guide will walk you through the process of configuring and securing a Ubuntu 22.04 server.
 
 > This document assumes that:
-> - you installed the Ubuntu 22.04 x64 Operating System - Minimal Install
+> - you performed the minimal install of Ubuntu 22.04 Server x64 Operating System
 > - you are performing these tasks as root
 > - you are performing these tasks in order, as some tasks require others to be completed first
 
