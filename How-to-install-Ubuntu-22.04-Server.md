@@ -161,3 +161,20 @@ systemctl restart rsyslog
 ```bash
 /usr/bin/apt -y install open-vm-tools
 ```
+
+### Configure user environment
+
+```bash
+/bin/echo -E "HISTTIMEFORMAT=\"%Y/%m/%d - %H:%M:%S \"" >> /root/.bashrc
+/bin/echo -E "readonly TMOUT=3600" >> /root/.bashrc
+/bin/echo -E "export TMOUT" >> /root/.bashrc
+
+/bin/echo -E "HISTTIMEFORMAT=\"%Y/%m/%d - %H:%M:%S \"" >> /etc/skel/.bashrc
+/bin/echo -E "readonly TMOUT=3600" >> /etc/skel/.bashrc
+/bin/echo -E "export TMOUT" >> /etc/skel/.bashrc
+
+/bin/sed -i 's/\#umask 022/umask 027/' /etc/skel/.profile
+
+/bin/echo "readonly TMOUT=900 ; export TMOUT" >> /etc/skel/.bashrc
+/bin/echo "readonly TMOUT=900 ; export TMOUT" >> /etc/skel/.profile
+```
