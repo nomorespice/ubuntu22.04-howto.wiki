@@ -87,9 +87,7 @@ EOT
 
 ```bash
 /usr/bin/apt -y install nftables
-```
 
-```bash
 /usr/bin/mkdir /script
 
 /usr/bin/cat <<\EOT >/script/fw.sh
@@ -140,9 +138,7 @@ EOT
 
 /usr/bin/systemctl --now enable nftables.service
 /script/fw.sh
-```
 
-```bash
 /bin/touch /var/log/nftables
 /bin/chmod 664 /var/log/nftables
 /bin/chown syslog:adm /var/log/nftables
