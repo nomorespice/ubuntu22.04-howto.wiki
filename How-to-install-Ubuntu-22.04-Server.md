@@ -83,7 +83,40 @@ EOT
 /usr/bin/echo "AllowUsers USERNAME" >> /etc/ssh/sshd_config
 ```
 
-### Install and conigure nftables
+### Install and configure the SNMP agent
+
+> Be sure to modify the following to customize for your environment:
+> - Modify syslocation
+> - Add a valid syscontact
+> - Add appropriate disk mounts to monitor
+> - Modify the SNMP username
+> - Modify the SHA hash and AES keys
+
+```bash
+/usr/bin/apt -y install snmpd
+
+/bin/mv /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.orig
+/bin/cat << EOT >/etc/snmp/snmpd.conf
+view all    included  .1                               80
+syslocation SOME LOCATION
+syscontact contact@example.com
+disk / 10000
+disk /boot 10000
+disk /var 10000
+disk /tmp 10000
+disk /home 10000
+disk /var/log 10000
+disk /var/log/audit 10000
+disk /var/tmp 10000
+dontLogTCPWrappersConnects yes
+rouser USERNAME
+EOT
+
+/bin/echo -E 'createUser USERNAME SHA "SHA-HASH" AES AES-KEY' >> /var/lib/snmp/snmpd.conf
+/bin/systemctl enable snmpd
+```
+
+### Install and configure nftables
 
 ```bash
 /usr/bin/apt -y install nftables
