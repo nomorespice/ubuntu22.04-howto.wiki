@@ -6,7 +6,7 @@ This procedure will guide you through the identity reset process on a Ubuntu 22.
 > - you are performing these tasks in order, as some tasks require others to be completed first
 
 ### Reset the systems identity
-RHEL 8
+
 > Be sure to modify the following to customize for your environment:
 > - HOSTNAME
 > - FQDN
